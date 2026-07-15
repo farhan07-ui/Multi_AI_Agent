@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Agent AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Multi Agent AI System</h1>
+            <p class="subtitle">
+                Researcher → Analyst → Writer → Reviewer
+            </p>
+        </header>
+
+        <section class="input-section">
+            <label for="query">Your question</label>
+            <textarea
+                id="query"
+                placeholder="Example: What is artificial intelligence and how does it work?"
+            ></textarea>
+
+            <div class="actions">
+                <button id="runBtn" onclick="runAI()">Run Agents</button>
+                <button id="clearBtn" class="secondary" onclick="clearResults()">Clear</button>
+            </div>
+        </section>
+
+        <section id="statusBox" class="status-box hidden">
+            <div class="loader"></div>
+            <p id="statusText">Running agents...</p>
+        </section>
+
+        <section id="pipeline" class="pipeline hidden">
+            <div class="pipeline-step active" data-step="researcher">Researcher</div>
+            <div class="pipeline-line"></div>
+            <div class="pipeline-step" data-step="analyst">Analyst</div>
+            <div class="pipeline-line"></div>
+            <div class="pipeline-step" data-step="writer">Writer</div>
+            <div class="pipeline-line"></div>
+            <div class="pipeline-step" data-step="reviewer">Reviewer</div>
+        </section>
+
+        <section id="results" class="results hidden">
+            <article class="agent-card" id="card-research">
+                <div class="agent-header">
+                    <span class="agent-icon">🔍</span>
+                    <div>
+                        <h2>Researcher</h2>
+                        <p>Gathers information on your topic</p>
+                    </div>
+                </div>
+                <div class="agent-content" id="research"></div>
+            </article>
+
+            <article class="agent-card" id="card-analysis">
+                <div class="agent-header">
+                    <span class="agent-icon">📊</span>
+                    <div>
+                        <h2>Analyst</h2>
+                        <p>Finds insights and key patterns</p>
+                    </div>
+                </div>
+                <div class="agent-content" id="analysis"></div>
+            </article>
+
+            <article class="agent-card" id="card-output">
+                <div class="agent-header">
+                    <span class="agent-icon">✍️</span>
+                    <div>
+                        <h2>Writer</h2>
+                        <p>Drafts the response</p>
+                    </div>
+                </div>
+                <div class="agent-content" id="output"></div>
+            </article>
+
+            <article class="agent-card final-card" id="card-final">
+                <div class="agent-header">
+                    <span class="agent-icon">✅</span>
+                    <div>
+                        <h2>Reviewer</h2>
+                        <p>Final polished answer</p>
+                    </div>
+                </div>
+                <div class="agent-content" id="final"></div>
+            </article>
+        </section>
+
+        <section id="errorBox" class="error-box hidden"></section>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
